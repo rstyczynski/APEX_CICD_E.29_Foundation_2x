@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+<include file="e29_author/package_specs/e29_foundation_v2.sql" relativeToChangelogFile="true"/>
+<include file="e29_author/tables/e29_greeting_details.sql" relativeToChangelogFile="true"/>
+<include file="e29_author/package_bodies/e29_foundation_v2.sql" relativeToChangelogFile="true"/>
+<include file="e29_author/triggers/e29_details_capture.sql" relativeToChangelogFile="true"/>
+<include file="e29_author/ref_constraints/e29_details_history_fk.sql" relativeToChangelogFile="true"/>
+<include file="_custom/foundation-backfill.sql" relativeToChangelogFile="true"/>
+</databaseChangeLog>
