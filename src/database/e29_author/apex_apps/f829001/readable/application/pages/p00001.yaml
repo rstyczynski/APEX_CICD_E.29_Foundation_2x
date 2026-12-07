@@ -4,7 +4,7 @@ id: 1
 identification: 
   name: Home
   alias: HOME
-  title: APEX Delivery Laboratory
+  title: Hello/World - partner update
 
 appearance: 
   page-mode: Normal
@@ -208,7 +208,7 @@ buttons:
   id: 25431112051324304
   identification: 
     button-name: CREATE_GREETING
-    label: Create greeting
+    label: Save partner greeting
 
   layout: 
     sequence: 10
