@@ -986,7 +986,7 @@ wwv_flow_imp_page.create_page(
  p_id=>1
 ,p_name=>'Home'
 ,p_alias=>'HOME'
-,p_step_title=>'APEX Delivery Laboratory'
+,p_step_title=>'Hello/World - partner update'
 ,p_allow_duplicate_submissions=>'N'
 ,p_autocomplete_on_off=>'OFF'
 ,p_page_template_options=>'#DEFAULT#'
@@ -1016,7 +1016,7 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_action=>'SUBMIT'
 ,p_button_template_options=>'#DEFAULT#'
 ,p_button_template_id=>4072362960822175091
-,p_button_image_alt=>'Create greeting'
+,p_button_image_alt=>'Save partner greeting'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(20896456321059151)
