@@ -4,6 +4,12 @@ create or replace package e29_bridge authid definer as
         p_request   varchar2
     );
 
+    procedure legacy_write (
+        p_component varchar2,
+        p_request   varchar2,
+        p_message   varchar2
+    );
+
     procedure template_write (
         p_component  varchar2,
         p_request    varchar2,
@@ -19,4 +25,4 @@ end;
 /
 
 
--- sqlcl_snapshot {"hash":"69a0603071e0464d30c2d4fe1948b922ffc5e1e2","type":"PACKAGE_SPEC","name":"E29_BRIDGE","schemaName":"E29_AUTHOR","sxml":""}
+-- sqlcl_snapshot {"hash":"25c14d4f2256788b41b9b2eef292746403e8a148","type":"PACKAGE_SPEC","name":"E29_BRIDGE","schemaName":"E29_AUTHOR","sxml":""}
