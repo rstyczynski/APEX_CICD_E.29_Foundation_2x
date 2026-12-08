@@ -43,7 +43,7 @@ create or replace package body e29_bridge as
             raise_application_error(-20202, 'duplicate request');
         end if;
         if explicit_message is null then
-            v := lab_runtime.record_greeting;
+            lab_runtime.record_greeting_with_id(v, gid);
         else
             lab_runtime.assert_ready;
             if length(explicit_message) > 261
@@ -98,15 +98,9 @@ create or replace package body e29_bridge as
                        hp,
                        wp,
                        v,
-                       actor_name );
+                       actor_name ) returning greeting_id into gid;
 
         end if;
-
-        select
-            max(greeting_id)
-        into gid
-        from
-            greeting_history;
 
         insert into e29_requests values ( r,
                                           c,
@@ -174,4 +168,4 @@ end;
 /
 
 
--- sqlcl_snapshot {"hash":"ca44063368500e6d2a6c7c15e433aa46c2312384","type":"PACKAGE_BODY","name":"E29_BRIDGE","schemaName":"E29_AUTHOR","sxml":""}
+-- sqlcl_snapshot {"hash":"33511d1e2c14732ab18d1112c9b3bd9d0e04d8b0","type":"PACKAGE_BODY","name":"E29_BRIDGE","schemaName":"E29_AUTHOR","sxml":""}

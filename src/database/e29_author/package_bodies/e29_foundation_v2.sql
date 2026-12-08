@@ -82,13 +82,7 @@ create or replace package body e29_foundation_v2 as
             raise_application_error(-20272, 'structured entry parameters required');
         end if;
 
-        v := lab_runtime.record_greeting(hi, wi);
-        select
-            max(greeting_id)
-        into gid
-        from
-            greeting_history;
-
+        lab_runtime.record_greeting_with_id(v, gid, hi, wi);
         insert into e29_requests values ( p_request,
                                           p_component,
                                           'template',
@@ -113,4 +107,4 @@ end;
 /
 
 
--- sqlcl_snapshot {"hash":"82d1668248aaf7ee64eec8229ac94949491b43a7","type":"PACKAGE_BODY","name":"E29_FOUNDATION_V2","schemaName":"E29_AUTHOR","sxml":""}
+-- sqlcl_snapshot {"hash":"2a83a61b3a441c47c0c1abaa571e450e29fc926a","type":"PACKAGE_BODY","name":"E29_FOUNDATION_V2","schemaName":"E29_AUTHOR","sxml":""}

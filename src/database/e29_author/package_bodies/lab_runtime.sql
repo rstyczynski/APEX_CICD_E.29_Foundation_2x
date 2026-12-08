@@ -46,10 +46,12 @@ create or replace package body lab_runtime as
         end if;
     end;
 
-    function record_greeting (
-        p_hello_id number default null,
-        p_world_id number default null
-    ) return varchar2 is
+    procedure record_greeting_with_id (
+        p_greeting    out varchar2,
+        p_greeting_id out number,
+        p_hello_id    number default null,
+        p_world_id    number default null
+    ) is
 
         h_id     number;
         w_id     number;
@@ -57,7 +59,6 @@ create or replace package body lab_runtime as
         w_text   varchar2(100 char);
         h_prefix varchar2(30 char);
         w_prefix varchar2(30 char);
-        greeting varchar2(261 char);
         who      varchar2(255 char) := coalesce(apex_application.g_user,
                                            sys_context('USERENV', 'SESSION_USER'));
     begin
@@ -79,11 +80,11 @@ create or replace package body lab_runtime as
             w_text,
             w_prefix
             using p_world_id;
-        greeting := h_prefix
-                    || trim(h_text)
-                    || ' '
-                    || w_prefix
-                    || trim(w_text);
+        p_greeting := h_prefix
+                      || trim(h_text)
+                      || ' '
+                      || w_prefix
+                      || trim(w_text);
 
         insert into greeting_history (
             hello_entry_id,
@@ -100,17 +101,27 @@ create or replace package body lab_runtime as
                    trim(w_text),
                    h_prefix,
                    w_prefix,
-                   greeting,
-                   who );
+                   p_greeting,
+                   who ) returning greeting_id into p_greeting_id;
 
-        return greeting;
     exception
         when no_data_found then
             raise_application_error(-20304, 'Select active Hello and World entries or configure active defaults');
+    end;
+
+    function record_greeting (
+        p_hello_id number default null,
+        p_world_id number default null
+    ) return varchar2 is
+        greeting    varchar2(261 char);
+        greeting_id number;
+    begin
+        record_greeting_with_id(greeting, greeting_id, p_hello_id, p_world_id);
+        return greeting;
     end;
 
 end;
 /
 
 
--- sqlcl_snapshot {"hash":"d57fc11d9a8a998c6f728aca5985bb782ef7ac95","type":"PACKAGE_BODY","name":"LAB_RUNTIME","schemaName":"E29_AUTHOR","sxml":""}
+-- sqlcl_snapshot {"hash":"87e4bd0aa48f2c717ca41d7f85529cccb6ad7470","type":"PACKAGE_BODY","name":"LAB_RUNTIME","schemaName":"E29_AUTHOR","sxml":""}
